@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Total Points</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background-color: #f9f9f9;
+    }
+
+    label {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    select {
+      padding: 10px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    .answer-box {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #fff;
+      border-left: 4px solid #333;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      font-size: 16px;
+      max-width: 600px;
+    }
+  </style>
+</head>
+<body>
+
+  <label for="questionSelect">Choose a House and total points will be stated:</label>
+  <br>
+  <select id="questionSelect" onchange="showAnswer()">
+    <option value="">-- Select an option --</option>
+    <option value="1">Iqbal House</option>
+    <option value="2">Jinnah House</option>
+  </select>
+
+  <div class="answer-box" id="answerBox">
+    <!-- Answer will appear here -->
+  </div>
+
+  <script>
+    function showAnswer() {
+      const select = document.getElementById("questionSelect");
+      const answerBox = document.getElementById("answerBox");
+      const value = select.value;
+
+      const answers = {
+        "1": "34 Total Points.",
+        "2": "34 Total Points.",
+      };
+
+      // Show the answer or clear box
+      if (answers[value]) {
+        answerBox.textContent = answers[value];
+      } else {
+        answerBox.textContent = "";
+      }
+    }
+  </script>
+
+</body>
+</html>
